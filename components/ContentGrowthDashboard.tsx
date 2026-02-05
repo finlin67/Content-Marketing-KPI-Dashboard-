@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
@@ -12,20 +14,20 @@ import {
 } from 'lucide-react';
 
 export default function ContentGrowthDashboard() {
-  const [visitorGrowth, setVisitorGrowth] = useState(164);
-  const [leadsGrowth, setLeadsGrowth] = useState(43);
+  const [visitorGrowth, setVisitorGrowth] = useState<number>(164);
+  const [leadsGrowth, setLeadsGrowth] = useState<number>(43);
 
   // Simulate real-time data updates
   useEffect(() => {
     const interval = setInterval(() => {
       // Randomly fluctuate Visitor Growth (-3 to +5)
-      setVisitorGrowth(prev => {
+      setVisitorGrowth((prev) => {
         const change = Math.floor(Math.random() * 9) - 3; 
         return Math.max(100, prev + change); // Keep it realistic
       });
       
       // Randomly fluctuate Leads Growth (-2 to +4)
-      setLeadsGrowth(prev => {
+      setLeadsGrowth((prev) => {
         const change = Math.floor(Math.random() * 7) - 2;
         return Math.max(10, prev + change);
       });
